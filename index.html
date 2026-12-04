@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masukin Format Suntik Dana Nya</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      min-height: 100vh;
+      background-color: #03091a;
+      background-image: url("https://mariterbang.io/download/Aj4nk9t1.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    /* Overlay gelap tipis agar kartu & teks tetap jelas terbaca di atas gambar background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 26, 0.58);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Kotak utama berbingkai emas */
+    .main-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(180deg, rgba(7, 20, 54, 0.90) 0%, rgba(4, 13, 36, 0.92) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid #c9a349;
+      border-radius: 22px;
+      padding: 28px 32px 32px 32px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .section-heading {
+      margin: 0 0 16px 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    /* Kotak textarea input tengah */
+    .input-textarea {
+      width: 100%;
+      min-height: 225px;
+      background-color: rgba(3, 9, 26, 0.88);
+      color: #f8fafc;
+      border: 1.5px solid #b8943f;
+      border-radius: 14px;
+      padding: 24px 20px;
+      font-size: 13px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.55;
+      text-align: center;
+      resize: vertical;
+      outline: none;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .input-textarea:focus {
+      border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2), inset 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Tombol biru pill CONVERT & COPY SEMUA HASIL */
+    .btn-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-pill:active {
+      transform: scale(0.98);
+    }
+
+    .btn-convert {
+      margin: 18px auto 22px auto;
+      padding: 10px 28px;
+    }
+
+    .btn-copy {
+      margin-top: 22px;
+      padding: 11px 26px;
+    }
+
+    /* Bingkai luar FINAL */
+    .final-outer-box {
+      border: 1.2px solid rgba(201, 163, 73, 0.72);
+      border-radius: 18px;
+      padding: 18px;
+      background-color: rgba(4, 12, 33, 0.65);
+    }
+
+    /* Bingkai dalam FINAL */
+    .final-inner-box {
+      border: 1.2px solid rgba(201, 163, 73, 0.62);
+      border-radius: 14px;
+      padding: 22px 18px;
+      background-color: rgba(3, 9, 26, 0.88);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .final-row {
+      padding: 6px 4px;
+      border-bottom: 1px dashed rgba(201, 163, 73, 0.2);
+    }
+
+    .final-row:last-child {
+      border-bottom: none;
+    }
+
+    .top-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sender-badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1.5px solid #2563eb;
+      border-radius: 8px;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .dest-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .dropdown-wrap {
+      margin-bottom: 12px;
+    }
+
+    .fee-dropdown {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 2px solid #60a5fa;
+      border-radius: 999px;
+      padding: 5px 32px 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 110px;
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%230f172a' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+    }
+
+    .nominal-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f59e0b;
+      letter-spacing: 0.5px;
+    }
+
+    .empty-msg {
+      color: #64748b;
+      font-size: 13px;
+      padding: 16px 0;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #38bdf8;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-card">
+    <h1 class="section-heading">MASUKIN FORMAT SUNTIK DANA NYA</h1>
+
+    <textarea id="suntikInput" class="input-textarea" spellcheck="false">MINITOTO SUNTIK DANA
+
+BCA SAPUTRI PARAMITA HARI GAUTAMI
+7615836061
+10.000.000</textarea>
+
+    <div>
+      <button type="button" class="btn-pill btn-convert" onclick="handleConvert()">CONVERT</button>
+    </div>
+
+    <h2 class="section-heading">FINAL</h2>
+
+    <div class="final-outer-box">
+      <div class="final-inner-box" id="finalContainer">
+        <div class="empty-msg">Klik CONVERT untuk melihat hasil.</div>
+      </div>
+    </div>
+
+    <div>
+      <button type="button" class="btn-pill btn-copy" onclick="handleCopyAll()">COPY SEMUA HASIL</button>
+    </div>
+
+    <div class="status-note" id="statusNote"></div>
+  </div>
+
+  <script>
+    const DEFAULT_SENDER = "BCA ANTONIO WISNI";
+    const FEE_OPTIONS = [0, 2500, 6500];
+    let parsedResults = [];
+
+    function formatDot(num) {
+      return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function parseNumber(str) {
+      const digits = (str || "").replace(/\D/g, "");
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusNote");
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = "";
+      }, 2200);
+    }
+
+    function parseSuntikText(rawText) {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      const results = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        if (i + 3 < lines.length && /^\d+$/.test(lines[i + 2].replace(/\s+/g, ""))) {
+          let sender = DEFAULT_SENDER;
+          let destination = lines[i + 1].toUpperCase();
+
+          if (/\s+KE\s+/i.test(lines[i + 1])) {
+            const parts = lines[i + 1].split(/\s+KE\s+/i);
+            sender = (parts[0] || DEFAULT_SENDER).trim().toUpperCase();
+            destination = (parts[1] || "").trim().toUpperCase();
+          }
+
+          results.push({
+            sender,
+            destination,
+            account: lines[i + 2],
+            baseAmount: parseNumber(lines[i + 3]),
+            fee: 0
+          });
+          i += 4;
+        } else if (i + 2 < lines.length && /^\d+$/.test(lines[i
