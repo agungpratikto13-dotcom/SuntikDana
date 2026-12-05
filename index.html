@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Masukin Format Suntik Dana Nya</title>
+  <title>MINITOTO Tools - Suntik Dana & WD Tampung</title>
   <style>
     * {
       box-sizing: border-box;
@@ -40,7 +40,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       background: linear-gradient(180deg, rgba(7, 20, 54, 0.90) 0%, rgba(4, 13, 36, 0.92) 100%);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -49,6 +49,51 @@
       padding: 28px 32px 32px 32px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
       text-align: center;
+    }
+
+    /* Navigasi ganti halaman */
+    .page-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(201, 163, 73, 0.35);
+    }
+
+    .nav-btn {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(201, 163, 73, 0.65);
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: #eab308;
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
+      border-color: #fde047;
+      color: #090d16;
+      box-shadow: 0 3px 12px rgba(234, 179, 8, 0.35);
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
     }
 
     .section-heading {
@@ -60,14 +105,23 @@
       color: #ffffff;
     }
 
+    .sub-heading {
+      margin: 0 0 10px 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+
     .input-textarea {
       width: 100%;
-      min-height: 225px;
+      min-height: 195px;
       background-color: rgba(3, 9, 26, 0.88);
       color: #f8fafc;
       border: 1.5px solid #b8943f;
       border-radius: 14px;
-      padding: 24px 20px;
+      padding: 20px;
       font-size: 13px;
       font-family: 'Segoe UI', Arial, sans-serif;
       line-height: 1.55;
@@ -105,14 +159,29 @@
       transform: scale(0.98);
     }
 
+    .btn-pill.btn-alt {
+      background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
+      border-color: #fde047;
+      color: #090d16;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+    }
+
     .btn-convert {
       margin: 18px auto 22px auto;
       padding: 10px 28px;
     }
 
     .btn-copy {
-      margin-top: 22px;
-      padding: 11px 26px;
+      margin-top: 18px;
+      padding: 10px 22px;
+    }
+
+    .copy-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     .final-outer-box {
@@ -133,7 +202,7 @@
     }
 
     .final-row {
-      padding: 6px 4px;
+      padding: 10px 6px;
       border-bottom: 1px dashed rgba(201, 163, 73, 0.2);
     }
 
@@ -188,6 +257,88 @@
 
     .dropdown-wrap {
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .edit-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .edit-field-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.2px solid rgba(59, 130, 246, 0.65);
+      border-radius: 8px;
+      padding: 5px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .edit-field-group:focus-within {
+      border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2);
+    }
+
+    .edit-field-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+
+    .inline-edit-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 6px;
+      min-width: 110px;
+      text-align: center;
+      outline: none;
+    }
+
+    .inline-edit-input::placeholder {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .inline-edit-input:focus {
+      border-bottom-color: #fbbf24;
+    }
+
+    .wd-formats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    @media (max-width: 620px) {
+      .wd-formats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wd-format-card {
+      background: rgba(7, 20, 54, 0.72);
+      border: 1px solid rgba(201, 163, 73, 0.42);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
     .fee-dropdown {
@@ -209,11 +360,54 @@
       background-position: right 9px center;
     }
 
+    /* Dropdown ADM serasi dengan tema gelap/emas & kotak BANK/PENGIRIM */
+    .edit-field-group .fee-dropdown.adm-theme-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: rgba(3, 9, 26, 0.9);
+      color: #fbbf24;
+      border: 1px solid rgba(201, 163, 73, 0.65);
+      border-radius: 6px;
+      padding: 3px 24px 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 78px;
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%23fbbf24' height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .edit-field-group .fee-dropdown.adm-theme-select:hover,
+    .edit-field-group .fee-dropdown.adm-theme-select:focus {
+      border-color: #eab308;
+      color: #fde047;
+    }
+
+    .edit-field-group .fee-dropdown.adm-theme-select option {
+      background-color: #071436;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
     .nominal-text {
       font-size: 18px;
       font-weight: 800;
       color: #f59e0b;
       letter-spacing: 0.5px;
+    }
+
+    .wd-output-pre {
+      margin: 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .empty-msg {
@@ -232,37 +426,97 @@
 </head>
 <body>
   <div class="main-card">
-    <h1 class="section-heading">MASUKIN FORMAT SUNTIK DANA NYA</h1>
+    <nav class="page-nav" aria-label="Navigasi Halaman">
+      <button type="button" class="nav-btn active" id="nav-suntik" onclick="switchPage('suntik')">
+        SUNTIK DANA
+      </button>
+      <button type="button" class="nav-btn" id="nav-wdtampung" onclick="switchPage('wdtampung')">
+        WD TAMPUNG
+      </button>
+    </nav>
 
-    <textarea id="suntikInput" class="input-textarea" spellcheck="false"></textarea>
+    <!-- HALAMAN 1: SUNTIK DANA -->
+    <div class="page-view active" id="page-suntik">
+      <h1 class="section-heading">MASUKIN FORMAT SUNTIK DANA NYA</h1>
 
-    <div>
-      <button type="button" class="btn-pill btn-convert" onclick="handleConvert()">CONVERT</button>
-    </div>
+      <textarea id="suntikInput" class="input-textarea" spellcheck="false"></textarea>
 
-    <h2 class="section-heading">FINAL</h2>
-
-    <div class="final-outer-box">
-      <div class="final-inner-box" id="finalContainer">
-        <div class="empty-msg">Klik CONVERT untuk melihat hasil.</div>
+      <div>
+        <button type="button" class="btn-pill btn-convert" onclick="handleConvert()">CONVERT</button>
       </div>
+
+      <h2 class="section-heading">FINAL</h2>
+
+      <div class="final-outer-box">
+        <div class="final-inner-box" id="finalContainer">
+          <div class="empty-msg">Klik CONVERT untuk melihat hasil.</div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" class="btn-pill btn-copy" onclick="handleCopyAll()">COPY SEMUA HASIL</button>
+      </div>
+
+      <div class="status-note" id="statusNote"></div>
     </div>
 
-    <div>
-      <button type="button" class="btn-pill btn-copy" onclick="handleCopyAll()">COPY SEMUA HASIL</button>
-    </div>
+    <!-- HALAMAN 2: WD TAMPUNG -->
+    <div class="page-view" id="page-wdtampung">
+      <h1 class="section-heading">MASUKIN FORMAT WD TAMPUNG NYA</h1>
 
-    <div class="status-note" id="statusNote"></div>
+      <textarea id="wdTampungInput" class="input-textarea" spellcheck="false"></textarea>
+
+      <div>
+        <button type="button" class="btn-pill btn-convert" onclick="handleGenerateWdTampung()">GENERATE</button>
+      </div>
+
+      <h2 class="section-heading">FINAL</h2>
+
+      <div class="final-outer-box">
+        <div class="final-inner-box" id="wdTampungContainer">
+          <div class="empty-msg">Klik GENERATE untuk melihat hasil.</div>
+        </div>
+      </div>
+
+      <div class="copy-actions">
+        <button type="button" class="btn-pill btn-copy" onclick="handleCopyWdFormat1()">COPY FORM WD TAMPUNG</button>
+        <button type="button" class="btn-pill btn-copy btn-alt" onclick="handleCopyWdFormat2()">COPY FORM KHUSUS TAMPUNG</button>
+      </div>
+
+      <div class="status-note" id="wdStatusNote"></div>
+    </div>
   </div>
 
   <script>
     const HEADER_TITLE = "MINITOTO SUNTIK DANA";
+    const WD_HEADER_TITLE = "MINITOTO WD DARI TAMPUNG";
     const DEFAULT_SENDER = "";
     const FEE_OPTIONS = [0, 2000, 2500, 6500];
+    const WD_FEE_OPTIONS = [0, 2500, 6500];
+
     let parsedResults = [];
+    let wdRecords = [];
+
+    function switchPage(pageKey) {
+      const pages = document.querySelectorAll(".page-view");
+      const buttons = document.querySelectorAll(".nav-btn");
+
+      pages.forEach((p) => p.classList.remove("active"));
+      buttons.forEach((b) => b.classList.remove("active"));
+
+      const targetPage = document.getElementById(`page-${pageKey}`);
+      const targetBtn = document.getElementById(`nav-${pageKey}`);
+
+      if (targetPage) targetPage.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+    }
 
     function formatDot(num) {
       return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatComma(num) {
+      return (Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
 
     function parseNumber(str) {
@@ -278,14 +532,68 @@
         .replace(/>/g, "&gt;");
     }
 
-    function setStatus(msg) {
-      const el = document.getElementById("statusNote");
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function setStatus(msg, elementId = "statusNote") {
+      const el = document.getElementById(elementId);
+      if (!el) return;
       el.textContent = msg;
       setTimeout(() => {
         if (el.textContent === msg) el.textContent = "";
       }, 2200);
     }
 
+    function fallbackCopyText(text) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.top = "-9999px";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+
+      tempArea.focus();
+      tempArea.select();
+      tempArea.setSelectionRange(0, tempArea.value.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+
+      document.body.removeChild(tempArea);
+      return copied;
+    }
+
+    function copyTextToClipboard(text, statusElementId) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => setStatus("Semua hasil berhasil di-copy ke clipboard.", statusElementId))
+          .catch(() => {
+            const ok = fallbackCopyText(text);
+            setStatus(
+              ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.",
+              statusElementId
+            );
+          });
+      } else {
+        const ok = fallbackCopyText(text);
+        setStatus(
+          ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.",
+          statusElementId
+        );
+      }
+    }
+
+    /* ================= HALAMAN 1: SUNTIK DANA ================= */
     function parseSuntikText(rawText) {
       const lines = rawText
         .split(/\r?\n/)
@@ -400,36 +708,15 @@
       const rawText = document.getElementById("suntikInput").value;
       parsedResults = parseSuntikText(rawText);
       renderResults();
-      setStatus(parsedResults.length ? `Berhasil memproses ${parsedResults.length} data.` : "Tidak ada data valid.");
-    }
-
-    function fallbackCopyText(text) {
-      const tempArea = document.createElement("textarea");
-      tempArea.value = text;
-      tempArea.setAttribute("readonly", "");
-      tempArea.style.position = "fixed";
-      tempArea.style.top = "-9999px";
-      tempArea.style.left = "-9999px";
-      document.body.appendChild(tempArea);
-
-      tempArea.focus();
-      tempArea.select();
-      tempArea.setSelectionRange(0, tempArea.value.length);
-
-      let copied = false;
-      try {
-        copied = document.execCommand("copy");
-      } catch (err) {
-        copied = false;
-      }
-
-      document.body.removeChild(tempArea);
-      return copied;
+      setStatus(
+        parsedResults.length ? `Berhasil memproses ${parsedResults.length} data.` : "Tidak ada data valid.",
+        "statusNote"
+      );
     }
 
     function handleCopyAll() {
       if (!parsedResults.length) {
-        setStatus("Belum ada hasil untuk di-copy.");
+        setStatus("Belum ada hasil untuk di-copy.", "statusNote");
         return;
       }
 
@@ -442,20 +729,218 @@
         return `${HEADER_TITLE}\n\n${routeLine}\n${formatDot(total)}`;
       });
 
-      const textToCopy = blocks.join("\n\n");
+      copyTextToClipboard(blocks.join("\n\n"), "statusNote");
+    }
 
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard
-          .writeText(textToCopy)
-          .then(() => setStatus("Semua hasil berhasil di-copy ke clipboard."))
-          .catch(() => {
-            const ok = fallbackCopyText(textToCopy);
-            setStatus(ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.");
-          });
-      } else {
-        const ok = fallbackCopyText(textToCopy);
-        setStatus(ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.");
+    /* ================= HALAMAN 2: WD TAMPUNG ================= */
+    function parseWdTampungText(rawText) {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      const records = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        if (/^Withdraw\b/i.test(lines[i])) {
+          const userId = i > 0 ? lines[i - 1].trim() : "";
+
+          const withoutDate = lines[i].replace(/^Withdraw\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s*/i, "");
+          const amountMatch = withoutDate.match(/[\d.,]+/);
+          const rawNominalStr = amountMatch ? amountMatch[0].trim() : "0";
+          const baseAmount = parseNumber(rawNominalStr);
+
+          let bankLine = "";
+          for (let j = i + 1; j <= i + 3 && j < lines.length; j++) {
+            if (/^[^,]+,\s*\d+\s*,\s*.+$/.test(lines[j])) {
+              bankLine = lines[j];
+              i = j;
+              break;
+            }
+          }
+
+          if (bankLine) {
+            const parts = bankLine.split(",");
+            const bankName = (parts[0] || "").trim().toUpperCase();
+            const accNumber = (parts[1] || "").trim();
+            const accHolder = parts.slice(2).join(",").trim();
+
+            records.push({
+              userId,
+              bankName,
+              extraBank: "",
+              accNumber,
+              accHolder,
+              senderName: "",
+              baseAmount,
+              fee: 0
+            });
+          }
+        }
       }
+
+      return records;
+    }
+
+    function buildWdFormat1(item) {
+      const totalAmount = item.baseAmount + item.fee;
+      return (
+        `${WD_HEADER_TITLE}\n\n` +
+        `ID  : ${item.userId}\n` +
+        `Nama Bank : ${item.bankName}\n` +
+        `No Rek : ${item.accNumber}\n` +
+        `Nama Rek: ${item.accHolder}\n` +
+        `Nominal : ${formatComma(totalAmount)}`
+      );
+    }
+
+    function buildWdFormat2(item) {
+      const totalAmount = item.baseAmount + item.fee;
+      const extraBankValue = (item.extraBank || "").trim().toUpperCase();
+      const baseBank = (item.bankName || "").trim().toUpperCase();
+      const bankLine = extraBankValue
+        ? (baseBank ? `${extraBankValue} KE ${baseBank}` : extraBankValue)
+        : baseBank;
+
+      const senderValue = item.senderName.trim();
+      const destLabel = item.accHolder ? item.accHolder.toUpperCase() : "";
+      const routeLine = senderValue ? `${senderValue} KE ${destLabel}` : `KE ${destLabel}`;
+
+      return (
+        `${WD_HEADER_TITLE}\n\n` +
+        `${bankLine}\n` +
+        `ID : ${item.userId}\n` +
+        `${routeLine}\n` +
+        `${formatComma(totalAmount)}`
+      );
+    }
+
+    function updateWdRowPreview(idx) {
+      const item = wdRecords[idx];
+      if (!item) return;
+
+      const f1El = document.getElementById(`wd-f1-${idx}`);
+      const f2El = document.getElementById(`wd-f2-${idx}`);
+      if (f1El) f1El.textContent = buildWdFormat1(item);
+      if (f2El) f2El.textContent = buildWdFormat2(item);
+    }
+
+    function handleWdBankChange(idx, newExtraBank) {
+      if (!wdRecords[idx]) return;
+      wdRecords[idx].extraBank = newExtraBank.toUpperCase();
+      updateWdRowPreview(idx);
+    }
+
+    function handleWdSenderChange(idx, newSender) {
+      if (!wdRecords[idx]) return;
+      wdRecords[idx].senderName = newSender;
+      updateWdRowPreview(idx);
+    }
+
+    function handleWdFeeChange(idx, newFee) {
+      if (!wdRecords[idx]) return;
+      wdRecords[idx].fee = Number(newFee) || 0;
+      updateWdRowPreview(idx);
+    }
+
+    function renderWdTampungResults() {
+      const container = document.getElementById("wdTampungContainer");
+
+      if (!wdRecords.length) {
+        container.innerHTML = '<div class="empty-msg">Format WD Tampung tidak terbaca atau kosong.</div>';
+        return;
+      }
+
+      container.innerHTML = wdRecords
+        .map((item, idx) => {
+          const feeOptionsHtml = WD_FEE_OPTIONS.map(
+            (feeVal) =>
+              `<option value="${feeVal}" ${item.fee === feeVal ? "selected" : ""}>${formatDot(feeVal)}</option>`
+          ).join("");
+
+          return `
+            <div class="final-row">
+              <div class="edit-controls-row">
+                <div class="edit-field-group">
+                  <span class="edit-field-label">BANK</span>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    value="${escapeAttr(item.extraBank)}"
+                    placeholder="BANK TAMBAHAN..."
+                    aria-label="Bank tambahan"
+                    oninput="handleWdBankChange(${idx}, this.value)"
+                  />
+                </div>
+
+                <div class="edit-field-group">
+                  <span class="edit-field-label">PENGIRIM</span>
+                  <input
+                    type="text"
+                    class="inline-edit-input"
+                    value="${escapeAttr(item.senderName)}"
+                    placeholder="NAMA PENGIRIM..."
+                    aria-label="Edit nama pengirim"
+                    oninput="handleWdSenderChange(${idx}, this.value)"
+                  />
+                </div>
+
+                <div class="edit-field-group">
+                  <span class="edit-field-label">ADM</span>
+                  <select
+                    class="fee-dropdown adm-theme-select"
+                    aria-label="Biaya ADM"
+                    onchange="handleWdFeeChange(${idx}, this.value)"
+                  >
+                    ${feeOptionsHtml}
+                  </select>
+                </div>
+              </div>
+
+              <div class="wd-formats-grid">
+                <div class="wd-format-card">
+                  <div class="sub-heading">FORM WD TAMPUNG</div>
+                  <pre class="wd-output-pre" id="wd-f1-${idx}">${escapeHtml(buildWdFormat1(item))}</pre>
+                </div>
+
+                <div class="wd-format-card">
+                  <div class="sub-heading">FORM KHUSUS TAMPUNG</div>
+                  <pre class="wd-output-pre" id="wd-f2-${idx}">${escapeHtml(buildWdFormat2(item))}</pre>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function handleGenerateWdTampung() {
+      const rawText = document.getElementById("wdTampungInput").value;
+      wdRecords = parseWdTampungText(rawText);
+      renderWdTampungResults();
+
+      setStatus(
+        wdRecords.length ? `Berhasil generate ${wdRecords.length} data WD Tampung.` : "Tidak ada data valid.",
+        "wdStatusNote"
+      );
+    }
+
+    function handleCopyWdFormat1() {
+      if (!wdRecords.length) {
+        setStatus("Belum ada hasil untuk di-copy.", "wdStatusNote");
+        return;
+      }
+      const text = wdRecords.map((item) => buildWdFormat1(item)).join("\n\n");
+      copyTextToClipboard(text, "wdStatusNote");
+    }
+
+    function handleCopyWdFormat2() {
+      if (!wdRecords.length) {
+        setStatus("Belum ada hasil untuk di-copy.", "wdStatusNote");
+        return;
+      }
+      const text = wdRecords.map((item) => buildWdFormat2(item)).join("\n\n");
+      copyTextToClipboard(text, "wdStatusNote");
     }
   </script>
 </body>
