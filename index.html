@@ -720,13 +720,14 @@
         return;
       }
 
-      const blocks = parsedResults.map((item) => {
+      const blocks = parsedResults.map((item, idx) => {
         const sender = (item.sender || "").trim().toUpperCase();
         const destination = (item.destination || "").trim().toUpperCase();
         const routeLine = sender ? `${sender} KE ${destination}` : destination;
         const total = item.baseAmount + item.fee;
+        const bodyBlock = `${routeLine}\n${formatDot(total)}`;
 
-        return `${HEADER_TITLE}\n\n${routeLine}\n${formatDot(total)}`;
+        return idx === 0 ? `${HEADER_TITLE}\n\n${bodyBlock}` : bodyBlock;
       });
 
       copyTextToClipboard(blocks.join("\n\n"), "statusNote");
