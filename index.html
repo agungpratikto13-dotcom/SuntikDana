@@ -27,7 +27,6 @@
       position: relative;
     }
 
-    /* Overlay gelap tipis agar kartu & teks tetap jelas terbaca di atas gambar background */
     body::before {
       content: "";
       position: fixed;
@@ -37,7 +36,6 @@
       z-index: 0;
     }
 
-    /* Kotak utama berbingkai emas */
     .main-card {
       position: relative;
       z-index: 1;
@@ -62,7 +60,6 @@
       color: #ffffff;
     }
 
-    /* Kotak textarea input tengah */
     .input-textarea {
       width: 100%;
       min-height: 225px;
@@ -85,7 +82,6 @@
       box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2), inset 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
-    /* Tombol biru pill CONVERT & COPY SEMUA HASIL */
     .btn-pill {
       display: inline-block;
       background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
@@ -119,7 +115,6 @@
       padding: 11px 26px;
     }
 
-    /* Bingkai luar FINAL */
     .final-outer-box {
       border: 1.2px solid rgba(201, 163, 73, 0.72);
       border-radius: 18px;
@@ -127,7 +122,6 @@
       background-color: rgba(4, 12, 33, 0.65);
     }
 
-    /* Bingkai dalam FINAL */
     .final-inner-box {
       border: 1.2px solid rgba(201, 163, 73, 0.62);
       border-radius: 14px;
@@ -156,7 +150,7 @@
       margin-bottom: 14px;
     }
 
-    .sender-badge {
+    .sender-input {
       display: inline-block;
       padding: 7px 14px;
       border: 1.5px solid #2563eb;
@@ -167,6 +161,21 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+      text-align: center;
+      min-width: 175px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sender-input::placeholder {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .sender-input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+      background-color: rgba(15, 23, 42, 1);
     }
 
     .dest-text {
@@ -251,8 +260,9 @@ BCA SAPUTRI PARAMITA HARI GAUTAMI
   </div>
 
   <script>
-    const DEFAULT_SENDER = "BCA ANTONIO WISNI";
-    const FEE_OPTIONS = [0, 2500, 6500];
+    const HEADER_TITLE = "MINITOTO SUNTIK DANA";
+    const DEFAULT_SENDER = "";
+    const FEE_OPTIONS = [0, 2000, 2500, 6500];
     let parsedResults = [];
 
     function formatDot(num) {
@@ -262,6 +272,14 @@ BCA SAPUTRI PARAMITA HARI GAUTAMI
     function parseNumber(str) {
       const digits = (str || "").replace(/\D/g, "");
       return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function setStatus(msg) {
@@ -295,9 +313,154 @@ BCA SAPUTRI PARAMITA HARI GAUTAMI
           results.push({
             sender,
             destination,
-            account: lines[i + 2],
+            account: lines[i + 2].replace(/\s+/g, ""),
             baseAmount: parseNumber(lines[i + 3]),
             fee: 0
           });
           i += 4;
-        } else if (i + 2 < lines.length && /^\d+$/.test(lines[i
+        } else if (i + 2 < lines.length && /^\d+$/.test(lines[i + 1].replace(/\s+/g, ""))) {
+          let sender = DEFAULT_SENDER;
+          let destination = lines[i].toUpperCase();
+
+          if (/\s+KE\s+/i.test(lines[i])) {
+            const parts = lines[i].split(/\s+KE\s+/i);
+            sender = (parts[0] || DEFAULT_SENDER).trim().toUpperCase();
+            destination = (parts[1] || "").trim().toUpperCase();
+          }
+
+          results.push({
+            sender,
+            destination,
+            account: lines[i + 1].replace(/\s+/g, ""),
+            baseAmount: parseNumber(lines[i + 2]),
+            fee: 0
+          });
+          i += 3;
+        } else {
+          i += 1;
+        }
+      }
+
+      return results;
+    }
+
+    function renderResults() {
+      const container = document.getElementById("finalContainer");
+
+      if (!parsedResults.length) {
+        container.innerHTML = '<div class="empty-msg">Format tidak terbaca atau kosong.</div>';
+        return;
+      }
+
+      container.innerHTML = parsedResults
+        .map((item, idx) => {
+          const total = item.baseAmount + item.fee;
+          const optionsHtml = FEE_OPTIONS.map(
+            (feeVal) =>
+              `<option value="${feeVal}" ${item.fee === feeVal ? "selected" : ""}>${formatDot(feeVal)}</option>`
+          ).join("");
+
+          return `
+            <div class="final-row">
+              <div class="top-line">
+                <input
+                  type="text"
+                  class="sender-input"
+                  value="${escapeAttr(item.sender)}"
+                  placeholder="ISI PENGIRIM..."
+                  aria-label="Nama rekening pengirim"
+                  oninput="handleSenderChange(${idx}, this.value)"
+                />
+                <span class="dest-text">${item.destination} - ${item.account}</span>
+              </div>
+              <div class="dropdown-wrap">
+                <select class="fee-dropdown" aria-label="Biaya tambahan" onchange="handleFeeChange(${idx}, this.value)">
+                  ${optionsHtml}
+                </select>
+              </div>
+              <div class="nominal-text" id="nominal-${idx}">${formatDot(total)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function handleSenderChange(index, newSender) {
+      if (!parsedResults[index]) return;
+      parsedResults[index].sender = newSender.toUpperCase();
+    }
+
+    function handleFeeChange(index, newFee) {
+      if (!parsedResults[index]) return;
+      parsedResults[index].fee = Number(newFee) || 0;
+      const total = parsedResults[index].baseAmount + parsedResults[index].fee;
+      const nominalEl = document.getElementById(`nominal-${index}`);
+      if (nominalEl) {
+        nominalEl.textContent = formatDot(total);
+      }
+    }
+
+    function handleConvert() {
+      const rawText = document.getElementById("suntikInput").value;
+      parsedResults = parseSuntikText(rawText);
+      renderResults();
+      setStatus(parsedResults.length ? `Berhasil memproses ${parsedResults.length} data.` : "Tidak ada data valid.");
+    }
+
+    function fallbackCopyText(text) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.top = "-9999px";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+
+      tempArea.focus();
+      tempArea.select();
+      tempArea.setSelectionRange(0, tempArea.value.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+
+      document.body.removeChild(tempArea);
+      return copied;
+    }
+
+    function handleCopyAll() {
+      if (!parsedResults.length) {
+        setStatus("Belum ada hasil untuk di-copy.");
+        return;
+      }
+
+      const blocks = parsedResults.map((item) => {
+        const sender = (item.sender || "").trim().toUpperCase();
+        const destination = (item.destination || "").trim().toUpperCase();
+        const routeLine = sender ? `${sender} KE ${destination}` : destination;
+        const total = item.baseAmount + item.fee;
+
+        return `${HEADER_TITLE}\n\n${routeLine}\n${formatDot(total)}`;
+      });
+
+      const textToCopy = blocks.join("\n\n");
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard
+          .writeText(textToCopy)
+          .then(() => setStatus("Semua hasil berhasil di-copy ke clipboard."))
+          .catch(() => {
+            const ok = fallbackCopyText(textToCopy);
+            setStatus(ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.");
+          });
+      } else {
+        const ok = fallbackCopyText(textToCopy);
+        setStatus(ok ? "Semua hasil berhasil di-copy ke clipboard." : "Gagal menyalin ke clipboard.");
+      }
+    }
+  </script>
+</body>
+</html>
